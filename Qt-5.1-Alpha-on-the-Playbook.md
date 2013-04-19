@@ -143,3 +143,28 @@ More generic instructions are available on the Qt website:
             <!-- These values will be replaced when deploying in Qt Creator -->
             <authorId>gYAAgOTuT0B9ytlqvWI4hESaSfo</authorId>
         </qnx>
+
+***
+
+**Deploying**
+* Build your project with QtCreator
+* In the build directory, call
+
+>    $ make targetname.bar
+
+* Now you have a *.bar package you can deploy to the device.
+
+***
+
+**Blackberry NDK Commands**
+* Install to device
+
+>    $ blackberry-deploy -installApp -device 192.168.2.10 -password mypass myapp.bar
+
+* Get stdout log from device
+
+>    $ blackberry-deploy -getfile logs/log stdout.log -device 192.168.2.10 -password mypass myapp.bar
+
+* Get core dump from device
+
+>    $ blackberry-deploy -getfile logs/myapp.core myapp.core -device 192.168.2.10 -password mypass myapp.bar
