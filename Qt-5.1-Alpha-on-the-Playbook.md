@@ -109,7 +109,8 @@ More generic instructions are available on the Qt website:
         }
 
 * **bar file:**
-* Note the QML_FIXED_ANIMATION_STEP and QML_FORCE_THREADED_RENDER environment variables. You may see slow performance for OpenGL / QtQuick applications on the device. Play with these variables to hopefully increase performance. Setting both to ON and 1 respectively improved performance for me.
+* Note the QML_FIXED_ANIMATION_STEP and QML_FORCE_THREADED_RENDER environment variables. You may see slow performance for OpenGL / QtQuick applications on the device. Play with these variables to hopefully increase performance. Setting both to ON and 1 respectively improved performance for me. 
+* The above is probably related to a bug which may or may not be fixed for the Playbook [QTBUG-28487](https://bugreports.qt-project.org/browse/QTBUG-28487)
 
 
         <?xml version='1.0' encoding='UTF-8' standalone='no'?>
