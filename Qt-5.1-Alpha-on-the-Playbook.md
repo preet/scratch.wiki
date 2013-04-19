@@ -112,7 +112,7 @@ More generic instructions are available on the Qt website:
 * Note the QML_FIXED_ANIMATION_STEP and QML_FORCE_THREADED_RENDER environment variables. You may see slow performance for OpenGL / QtQuick applications on the device. Play with these variables to hopefully increase performance. Setting both to ON and 1 respectively improved performance for me.
 
 
-<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+        <?xml version='1.0' encoding='UTF-8' standalone='no'?>
         <qnx xmlns="http://www.qnx.com/schemas/application/1.0">
             <id>com.example.textureinsgnode</id>
             <name>textureinsgnode</name>
