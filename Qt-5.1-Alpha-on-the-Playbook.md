@@ -10,6 +10,8 @@ More generic instructions are available on the Qt website:
 
 [Building and Deploying Qt Apps to the Playbook](http://qt-project.org/wiki/Building_and_Deploying_Qt_Applications_to_the_Playbook)
 
+***
+
 **Building**
 * Grab the [Qt 5.1 Source](http://download.qt-project.org/development_releases/qt/5.1/)
 * Extract it somewhere and cd into it from a terminal with the bbndk environment
@@ -38,22 +40,105 @@ More generic instructions are available on the Qt website:
 >     $ qmake && make && make install
 
 
+***
+
 **Adding Kit to QtCreator 2.7**
 * Open up QtCreator
 * Tools > Options
 * Build and Run Section
 * Qt Versions Tab
 * Click Add... 
-*    Locate the qmake you just built
-*    Version name: something like "Qt 5.1 Alpha - Playbook Device"
-*    BlackBerry Native SDK: "/where/you/installed/BBNDK"
+    * Locate the qmake you just built
+    * Version name: something like "Qt 5.1 Alpha - Playbook Device"
+    * BlackBerry Native SDK: "/where/you/installed/BBNDK"
 * Kits Tab
 * Click Add... 
-*    Name: something like "Playbook Device (Qt 5.1 Alpha)"
-*    Device type: BlackBerry Device
-*    Device: BlackBerry Device
-*    Compiler: GCC
-*    Debugger: "/where/you/installed/BBNDK/host/linux/x86/usr/bin/ntoarm-gdb"
-*    Qt version: What you created earlier in Qt Versions (Qt 5.1 Alpha - Playbook Device)
-*    Qt mkspec: (empty)
+    * Name: something like "Playbook Device (Qt 5.1 Alpha)"
+    * Device type: BlackBerry Device
+    * Device: BlackBerry Device
+    * Compiler: GCC
+    * Debugger: "/where/you/installed/BBNDK/host/linux/x86/usr/bin/ntoarm-gdb"
+    * Qt version: What you created earlier in Qt Versions (Qt 5.1 Alpha - Playbook Device)
+    * Qt mkspec: (empty)
 * Click Apply, exit with OK
+
+***
+
+**QtCreator Project / Build Generation**
+* See the following sample project file and bar file. **Note that there are slight differences compared to the documentation at Qt-project due to some name changes in Qt 5.1**.
+
+* **pro file:**
+* The nativepackager will error out if there are any path errors so make sure everything is correct.
+
+        QT += quick
+        
+        HEADERS += main.cpp
+        
+        OTHER_FILES += \
+            main.qml
+        
+        qnx {
+            QMAKE_LFLAGS += '-Wl,-rpath,\'./app/native/lib\''
+        
+            PACKAGE_ARGS = \
+                $${PWD}/bar-descriptor.xml $$TARGET \
+                -e $$[QT_INSTALL_LIBS]/libQt5Core.so.5 lib/libQt5Core.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5Gui.so.5 lib/libQt5Gui.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5OpenGL.so.5 lib/libQt5OpenGL.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5Network.so.5 lib/libQt5Network.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5Widgets.so.5 lib/libQt5Widgets.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5Quick.so.5 lib/libQt5Quick.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5Qml.so.5 lib/libQt5Qml.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5Sql.so.5 lib/libQt5Sql.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5V8.so.5 lib/libQt5V8.so.5 \
+                -e $$[QT_INSTALL_LIBS]/libQt5XmlPatterns.so.5 lib/libQt5XmlPatterns.so.5 \
+                -e $$[QT_INSTALL_PLUGINS]/platforms/libqqnx.so plugins/platforms/libqqnx.so \
+                -e $$[QT_INSTALL_QML]/ qml/
+                -e $$[QT_INSTALL_IMPORTS]/ imports/   # only if you built/use the qtquick1 modules
+        
+            package.target = $${TARGET}.bar
+            package.depends = $$TARGET
+            package.commands = blackberry-nativepackager \
+                -package $${TARGET}.bar \
+                -devMode -debugToken /path/to/debugtoken.bar \
+                $${PACKAGE_ARGS}
+        
+            QMAKE_EXTRA_TARGETS += package
+        
+            OTHER_FILES += bar-descriptor.xml
+        }
+
+* **bar file:**
+* Note the QML_FIXED_ANIMATION_STEP and QML_FORCE_THREADED_RENDER environment variables. You may see slow performance for OpenGL / QtQuick applications on the device. Play with these variables to hopefully increase performance. Setting both to ON and 1 respectively improved performance for me.
+
+
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+        <qnx xmlns="http://www.qnx.com/schemas/application/1.0">
+            <id>com.example.textureinsgnode</id>
+            <name>textureinsgnode</name>
+            <versionNumber>1.0.0</versionNumber>
+            <description>DESCRIPTION</description>
+            <initialWindow>
+                <aspectRatio>landscape</aspectRatio>
+                <autoOrients>false</autoOrients>
+                <systemChrome>none</systemChrome>
+                <transparent>false</transparent>
+            </initialWindow>
+            <author>Individual</author>
+            <copyright>COPYRIGHT</copyright>
+            <env var="QML2_IMPORT_PATH" value="app/native/qml"/>
+            <env var="QT_PLUGIN_PATH" value="app/native/plugins"/>
+            <env var="LD_LIBRARY_PATH" value="app/native/lib"/>
+            <env var="QML_FIXED_ANIMATION_STEP" value="no"/>
+            <env var="QML_FORCE_THREADED_RENDER" value="1"/>
+            <!-- <arg>-style</arg> -->
+            <!-- <arg>qnxlight</arg> -->
+            <action system="true">run_native</action>
+            <!-- textureinsgnode should point to the project binary, path can be relative -->
+            <asset entry="true" type="Qnx/Elf" path="textureinsgnode">textureinsgnode</asset>
+            <asset path="%QT_INSTALL_LIBS%">lib</asset>
+            <asset path="%QT_INSTALL_PLUGINS%">plugins</asset>
+            <asset path="%QT_INSTALL_QML%">imports</asset>
+            <!-- These values will be replaced when deploying in Qt Creator -->
+            <authorId>gYAAgOTuT0B9ytlqvWI4hESaSfo</authorId>
+        </qnx>
