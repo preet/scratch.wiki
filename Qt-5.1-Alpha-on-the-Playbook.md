@@ -38,4 +38,22 @@ More generic instructions are available on the Qt website:
 >     $ qmake && make && make install
 
 
-** Adding Kit to QtCreator 2.7 **
+**Adding Kit to QtCreator 2.7**
+* Open up QtCreator
+* Tools > Options
+* Build and Run Section
+* Qt Versions Tab
+* Click Add... 
+*    Locate the qmake you just built
+*    Version name: something like "Qt 5.1 Alpha - Playbook Device"
+*    BlackBerry Native SDK: "/where/you/installed/BBNDK"
+* Kits Tab
+* Click Add... 
+*    Name: something like "Playbook Device (Qt 5.1 Alpha)"
+*    Device type: BlackBerry Device
+*    Device: BlackBerry Device
+*    Compiler: GCC
+*    Debugger: "/where/you/installed/BBNDK/host/linux/x86/usr/bin/ntoarm-gdb"
+*    Qt version: What you created earlier in Qt Versions (Qt 5.1 Alpha - Playbook Device)
+*    Qt mkspec: (empty)
+* Click Apply, exit with OK
