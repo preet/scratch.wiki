@@ -23,6 +23,7 @@ More generic instructions are available on the Qt website:
 >     $ make && make install
 
 * Now you need to build some additional qt5 modules:
+* _qtimageformats_
 * _qtjsbackend_
 * _qtxmlpatterns_
 * _qtdeclarative (this is QtQuick 2)_
