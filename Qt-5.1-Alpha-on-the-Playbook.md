@@ -164,8 +164,8 @@ More generic instructions are available on the Qt website:
 
 * Get stdout log from device
 
->    $ blackberry-deploy -getfile logs/log stdout.log -device 192.168.2.10 -password mypass myapp.bar
+>    $ blackberry-deploy -getfile logs/log stdout.log -device 192.168.x.x -password mypass myapp.bar
 
 * Get core dump from device
 
->    $ blackberry-deploy -getfile logs/myapp.core myapp.core -device 192.168.2.10 -password mypass myapp.bar
+>    $ blackberry-deploy -getfile logs/myapp.core myapp.core -device 192.168.x.x -password mypass myapp.bar
