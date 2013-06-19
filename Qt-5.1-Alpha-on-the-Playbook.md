@@ -29,7 +29,7 @@ More generic instructions are available on the Qt website:
 * _qtdeclarative (this is QtQuick 2)_
 * _qtgraphicaleffects_
 * _qtsensors [optional]_
-* _qtmultimedia [optional / doesn't build at the time of writing, probably wont be fixed for Playbook OS]_
+* _qtmultimedia [optional]_
 * _qtscript [optional for QtQuick 1]_
 * _qtquick1 [optional for legacy QtQuick 1]_
 
