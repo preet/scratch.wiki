@@ -128,6 +128,26 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
          SET(_OPENTHREADS_ATOMIC_USE_BSD_ATOMIC 0)
          SET(_OPENTHREADS_ATOMIC_USE_MUTEX 1)
 
+* Open CMakeLists.txt in osg-src/OpenThreads and make modifications to force usage of pthreads if the platform is unix based (modifications around line 102):
+
+         IF(ANDROID)
+             SUBDIRS(pthreads)
+         ELSEIF((QT4_FOUND OR Qt5Widgets_FOUND) AND BUILD_OPENTHREADS_WITH_QT)
+             SUBDIRS(qt)
+         ELSEIF(WIN32)
+             # So I think Cygwin wants to use pthreads
+             IF(CYGWIN)
+                 SUBDIRS(pthreads)
+             ELSE()
+                 # Everybody else including Msys should probably go here
+                 SUBDIRS(win32) 
+                 # examples)
+             ENDIF()
+         ELSE()
+             IF(UNIX)
+                 SUBDIRS(pthreads)
+             ENDIF()
+         ENDIF()
 
 * Add the BlackBerry NDK environment to your shell
 
@@ -137,32 +157,64 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
 
 >     $ mkdir /home/user/osg-build
 
-
-
 * Run CMake from the build directory
 
 >     $ cmake-gui ../osg-src
 
-* Press Configure and use Unix Native 
+* Press Configure and choose "Specify options for cross compiling"
+* cmake should fill in _Compilers- with paths to the bbndk's qcc and _Find Program/Library/Include_ with the root directory of the bbndk. Ensure that Program/Library/Include Modes are all "Search only in Target Root"
+* Press Finish
+* CMake will try configuring some stuff and fail (it fails while trying to check if the compiler supports C++). We need to set up specific paths and options here before configuration works.
 * Check the Advanced checkbox (next to the Search text input)
 * Set/adjust the following options
 
 >     CMAKE_INSTALL_PREFIX : /your/install/path
->     CMAKE_BUILD_TYPE: RelWithDebInfo (or Debug, Release)
->     OPENGL_INCLUDE_DIR: add path to /GL3/gl3.h if its not in /usr/include
+>     CMAKE_BUILD_TYPE: Release
+>     CMAKE_CXX_FLAGS: -Vgcc_ntoarmv7le -lang-c++ -fstack-protector -fstack-protector-all -Wno-psabi -Wall -W -D_REENTRANT
+>     CMAKE_C_FLAGS: -Vgcc_ntoarmv7le -fstack-protector -fstack-protector-all -Wno-psabi -Wall -W -D_REENTRANT
+>     CMAKE_EXE_LINKER_FLAGS: -Wl,-rpath-link,/home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/lib -Wl,-rpath-link,/home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib -Wl,-O1
+>     CMAKE_MAKE_PROGRAM: /home/preet/Dev/env/sys/bbndk-2.1.0/host/linux/x86/usr/bin/make
+>     CMAKE_NM: /home/preet/Dev/env/sys/bbndk-2.1.0/host/linux/x86/usr/bin/ntoarmv7-nm
+>     CMAKE_OBJCOPY: /home/preet/Dev/env/sys/bbndk-2.1.0/host/linux/x86/usr/bin/ntoarmv7-objcopy
+>     CMAKE_OBJDUMP: /home/preet/Dev/env/sys/bbndk-2.1.0/host/linux/x86/usr/bin/ntoarmv7-objdump
+>     CMAKE_SHARED_LINKER_FLAGS: -Wl,-rpath-link,/home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/lib -Wl,-rpath-link,/home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib -Wl,-O1
+>     CMAKE_STRIP: /home/preet/Dev/env/sys/bbndk-2.1.0/host/linux/x86/usr/bin/ntoarmv7-strip
+>     CMAKE_UNAME: (left alone)
+
+* Hit Configure again. CMake will report new errors. Set the following options:
+
+>     BUILD_OSG_APPLICATIONS: NO
+>     FREETYPE_INCLUDE_DIR_freetype2: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include/freetype2
+>     FREETYPE_INCLUDE_DIR_ft2build: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include
+>     FREETYPE_LIBRARY: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib/libfreetype.so
+>     JPEG_INCLUDE_DIR: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include
+>     JPEG_LIBRARY: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/lib/libjpeg.so
+>     LIBXML2_INCLUDE_DIR: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include
+>     LIBXML2_LIBRARIES: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib/libxml2.so
+>     OPENGL_INCLUDE_DIR: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include/GLES2
+>     OPENGL_egl_LIBRARY: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib/libEGL.so
+>     OPENGL_gl_LIBRARY: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib/libGLESv2.so
 >     OSG_GL1_AVAILABLE: NO
 >     OSG_GL2_AVAILABLE: NO
->     OSG_GL3_AVAILABLE: YES
+>     OSG_GL3_AVAILABLE: NO
 >     OSG_GLES1_AVAILABLE: NO
->     OSG_GLES2_AVAILABLE: NO
+>     OSG_GLES2_AVAILABLE: YES
 >     OSG_GL_DISPLAYLISTS_AVAILABLE: NO
 >     OSG_GL_FIXED_FUNCTION_AVAILABLE: NO
 >     OSG_GL_LIBRARY_STATIC: NO
 >     OSG_GL_MATRICES_AVAILABLE: NO
 >     OSG_GL_VERTEX_ARRAY_FUNCS_AVAILABLE: NO
 >     OSG_GL_VERTEX_FUNCS_AVAILABLE: NO
+>     OSG_USE_QT: NO
+>     OSG_WINDOWING_SYSTEM: None
+>     ZLIB_INCLUDE_DIR: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include
+>     ZLIB_LIBRARY: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib/libz.so
 
-* Press Configure again
+* Press Configure again. Fill out more options.
+
+>     PNG_LIBRARY: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib/libpng.so
+>     PNG_PNG_INCLUDE_DIR: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include
+
 * Press Generate
 * Close the CMake-gui dialog
 * In the build, run
