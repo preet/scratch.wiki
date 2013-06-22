@@ -149,6 +149,28 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
              ENDIF()
          ENDIF()
 
+***
+
+* Now we need to make a bunch of changes to the source.
+* Open osg-src/include/osg/Math. Replace the <cmath> and <cfloat> includes:
+
+         #if defined(__QNXNTO__)   
+            #include <math.h>
+            #include <float.h>
+         #else
+            #include <cmath>
+            #include <cfloat>
+         #endif
+
+* Scroll down to where the isNaN function is defined and add
+
+         #elif defined(__QNXNTO__)
+             inline bool isNaN(float v) { return isnan(v); }
+             inline bool isNaN(double v) { return isnan(v); }
+
+
+***
+
 * Add the BlackBerry NDK environment to your shell
 
 >     $ source /home/user/bbndk/bbndk-env.sh
@@ -215,7 +237,7 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
 >     PNG_LIBRARY: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/armle-v7/usr/lib/libpng.so
 >     PNG_PNG_INCLUDE_DIR: /home/preet/Dev/env/sys/bbndk-2.1.0/target/qnx6/usr/include
 
-* Press Generate
+* Press Configure one last time, and then Generate
 * Close the CMake-gui dialog
-* In the build, run
->     $ make && make install
+* In the build directory, run (make sure the blackberry ndk environment is set)
+>     $ make
