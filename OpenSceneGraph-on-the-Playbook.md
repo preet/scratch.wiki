@@ -134,6 +134,12 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
              SUBDIRS(pthreads)    
 
 * Open up osg-src/CMakeLists.txt
+
+* (line 74) ... this is just for added convenience when deploying since sonames and lib versioning doesn't really work when creating packages/apps
+
+         SET(OPENSCENEGRAPH_SONAMES FALSE)
+         SET(OPENTHREADS_SONAMES FALSE)
+
 * (after line 512) ... we do this to cut down on the number packages CMake looks for:
 
          ELSEIF(QNX)
