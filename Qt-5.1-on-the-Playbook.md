@@ -169,3 +169,15 @@ More generic instructions are available on the Qt website:
 * Get core dump from device
 
 >    $ blackberry-deploy -getfile logs/myapp.core myapp.core -device 192.168.x.x -password mypass myapp.bar
+
+***
+
+**Debug Token**
+* Just written here for convenience
+* Creating the Debug Token
+
+>    $ blackberry-debugtokenrequest -storepass bbpassword -devicepin AAAAAAAA debugtoken.bar
+
+* Installing the Debug Token
+
+>    $ blackberry-nativepackager -installDebugToken debugtoken.bar -device 192.168.x.x -password devicepass
