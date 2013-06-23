@@ -143,7 +143,7 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
 
 ***
 
-* Now we need to make a bunch of changes to the source.
+* Now we need to make changes to the source.
 * Open osg-src/include/osg/Math. Replace the cmath and cfloat includes:
 
          #if defined(__QNXNTO__)   
@@ -168,6 +168,9 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
          #else
             #include <cstdlib>
          #endif
+
+* Open up osg-src/include/Array
+* Comment out lines 474 and 511 (virtual void apply(const GLdouble&)), ie sometimes GLdouble is redefined as GLfloat when OpenGLES2 is used and this will generate an error when compiling applications if it isn't commented out here.
 
 ***
 
