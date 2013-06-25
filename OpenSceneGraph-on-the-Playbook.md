@@ -175,8 +175,27 @@ This page describes one possible OpenSceneGraph (version 3.1.8 as of this writin
             #include <cstdlib>
          #endif
 
-* Open up osg-src/include/Array
+* Open up osg-src/include/osg/Array
 * Comment out lines 474 and 511 (virtual void apply(const GLdouble&)), ie sometimes GLdouble is redefined as GLfloat when OpenGLES2 is used and this will generate an error when compiling applications if it isn't commented out here.
+
+* Open up osg-src/include/osg/State
+* edit the applyModeOnTexUnit function:
+
+                    #ifndef OSG_GLES2_AVAILABLE
+                    // with opengl es 2, GL_TEXTURE_2D is always enabled
+                    // and setting it explicitly causes an error
+                        if (enabled) glEnable(mode);
+                        else glDisable(mode);
+                    #endif
+
+* Open up osg-src/include/osg/State
+* Edit the State::initializeExtensionProcs() function where max texture units are queried:
+
+        #ifdef OSG_GLES2_AVAILABLE 
+           _glMaxTextureCoords=1;
+        #else
+           glGetIntegerv(GL_MAX_TEXTURE_COORDS,&_glMaxTextureCoords);
+        #endif
 
 ***
 
