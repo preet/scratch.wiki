@@ -19,13 +19,13 @@ More generic instructions are available on the Qt website:
 
 >     $ cd qtbase
 >     $ source /where/you/installed/the/ndk/bbndk-env.sh
->     $ ./configure -prefix /where/you/want/to/install/qt5 -device blackberry-playbook-armv7le -opengl es2 -nomake docs -nomake examples -nomake demos -nomake tests -opensource -confirm-license -release -no-neon -no-c++11
+>     $ ./configure -prefix /where/you/want/to/install/qt5 -device blackberry-playbook-armv7le -opengl es2 -nomake docs -nomake examples -nomake demos -nomake tests -no-xmlpatterns -no-webkit -opensource -confirm-license -release -no-neon -no-c++11
 >     $ make && make install
 
 * Now you need to build some additional qt5 modules:
 * _qtimageformats_
 * _qtjsbackend_
-* _qtxmlpatterns_
+* _qtxmlpatterns_ (must re-configure/build qtbase without -no-xmlpatterns)
 * _qtdeclarative (this is QtQuick 2)_
 * _qtgraphicaleffects_
 * _qtsensors [optional]_
