@@ -181,3 +181,8 @@ More generic instructions are available on the Qt website:
 * Installing the Debug Token
 
 >    $ blackberry-nativepackager -installDebugToken debugtoken.bar -device 192.168.x.x -password devicepass
+
+***
+
+**Notes**
+* If anything goes really slow on the device, its likely that the application and/or its libs have been built in debug mode; ensure everything is in release when testing performance.
