@@ -1,7 +1,9 @@
 (on 2.3.3+ apparently?)
 
 get the android sdk tools
+
 make sure that API levels 10 and 11 are explicitly selected and installed
+
 get the android ndk
 
          # can clean a repo directory after configuring with
