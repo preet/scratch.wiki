@@ -1,0 +1,24 @@
+get the android sdk tools
+get the android ndk
+
+# can clean a repo directory after configuring with
+# git clean -dfx (this will permanently delete all files
+# created during the config/build process!)
+
+# always clean the directory after a bad config/build
+
+#dont know if this is necessary
+export JAVA_HOME=/usr/lib/jvm/java-7-openjdk
+
+# configure qtbase
+./configure \
+-opensource \
+-confirm-license \
+-prefix /home/preet/Dev/env/android/qt-5.1-git-debug \
+-debug \
+-xplatform android-g++ \
+-nomake tests \
+-nomake examples \
+-android-ndk /home/preet/Dev/env/sys/android-ndk-r8e \
+-android-sdk /home/preet/Dev/env/sys/android-sdk-linux \
+-android-ndk-host linux-x86_64 \
