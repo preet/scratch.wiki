@@ -27,3 +27,21 @@ get the android ndk
          -android-ndk /home/preet/Dev/env/sys/android-ndk-r8e \
          -android-sdk /home/preet/Dev/env/sys/android-sdk-linux \
          -android-ndk-host linux-x86_64 \
+
+
+i built the following modules (export path to newly built qt ^, then qmake && make && install individual modules)
+
+qtimageformats
+qtjsbackend
+qtdeclarative (this is QtQuick 2)
+qtsensors
+qtmultimedia
+
+
+then start up qtcreator
+
+tools > options
+
+android, specify NDK, SDK, Ant and OpenJDK paths -- you get a little warning that Qt versions for architectures are missing
+
+now go to Build & Run and add the qt version we just built by finding the corresponding qmake in the Qt Versions tab. note that you shouldn't have to specify a compiler because the previous step with the Android sdk/ndk paths should have created kits with all the right paths already
