@@ -27,6 +27,7 @@ get the android ndk
          -android-ndk /home/preet/Dev/env/sys/android-ndk-r8e \
          -android-sdk /home/preet/Dev/env/sys/android-sdk-linux \
          -android-ndk-host linux-x86_64 \
+         -android-toolchain-version <e.g. 4.7>
 
 
 i built the following modules (export path to newly built qt ^, then qmake && make && install individual modules)
