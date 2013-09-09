@@ -1,5 +1,3 @@
-##OpenSceneGraph on Android
-
 This page describes a possible method for building OpenSceneGraph (version 3.2.x as of this writing) as a bunch of shared libs for an Android device. The build was successfully tested on a Nexus 4 running Android 4.2.2.
 ***
 ###Android NDK Standalone Toolchain
