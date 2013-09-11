@@ -1,3 +1,5 @@
+##OpenSceneGraph on Android
+
 This page describes a possible method for building OpenSceneGraph (version 3.2.x as of this writing) as a bunch of shared libs for an Android device. The build was successfully tested on a Nexus 4 running Android 4.2.2.
 ***
 ###Android NDK Standalone Toolchain
@@ -5,7 +7,10 @@ Download the Android NDK and install it if you don't already have it. Version r8
 
 Copy a standlone Android toolchain to another directory.
 
-    /home/user/Dev/env/sys/android-ndk-r8e/build/tools/make-standalone-toolchain.sh --platform=android-9 --install-dir=/home/user/Dev/env/sys/android-toolchain-arm/ --system=linux-x86_64
+    /home/user/Dev/env/sys/android-ndk-r8e/build/tools/make-standalone-toolchain.sh \
+    --platform=android-9 \
+    --install-dir=/home/user/Dev/env/sys/android-toolchain-arm/ \
+    --system=linux-x86_64
     
 ***
 ###Android-CMake Toolchain
@@ -123,7 +128,41 @@ Android's libc has librt built in, so it shouldn't be linked against (line 401):
 OpenSceneGraph has a lot of plugins, most of which won't build with the minimal amount of libs included in the Android NDK. The osgPlugins CMakeLists file should be edited to slim down the plugins to specifically what you need and can satisfy the dependencies for.
 
 Additional libraries can be added to the Android NDK toolchain's SYSROOT to build specific plugins as required.
-***
+
+There are a couple of ways you can choose to deploy plugins for an Android application:
+
+**1. Installing osg plugins with the application**
+
+When a plugin is required, OpenSceneGraph searches for a directory called 'osgPlugins-x.y.z', with x.y.z corresponding to the current release version. When OpenSceneGraph is built and installed, that directory will be created under installpath/libs.
+
+When packaging an Android application you need to be able to access these plugins through a search path. One way to do that is to install them when your application is run for the first time to Internal or External Storage. An example path is:
+
+    /storage/emulated/0/org.some.app/osgPlugins-x.y.z
+    
+*Note that this is just an example, you should always query Android for the specific external or internal storage path*
+
+Once the plugins have been installed to the device, you can tell OpenSceneGraph where to look for them like so:
+
+    osgDB::Registry::instance()->setLibraryFilePathList("/storage/emulated/0/org.some.app");
+    
+OpenSceneGraph will always add the 'osgPlugins.x.y.z' directory to the search path automatically. With the correct search path set, OpenSceneGraph should be able to load the plugins without any issues.
+
+**2. Linking against osg plugins directly**
+
+Another method for using plugins is to simply link directly against them when you build your application, and then include them as additional shared libraries in your Android project. However, Android is picky about what it will consider a shared library and link against, so we need to ensure that all plugins start with a *lib* prefix. This requires the following change:
+
+*/src/osg/osgPlugins/CMakeLists.txt*
+
+Set TARGET\_DEFAULT\_PREFIX to "libosgdb\_" instead of "osgdb\_":
+
+    SET(TARGET_DEFAULT_PREFIX "libosgdb_")
+    
+Now OpenSceneGraph should build the plugins with filenames that start with 'lib', so they can be directly linked against:
+
+    -L${OSG_PLUGINS_PATH} -losgdb_xyz
+    
+Remember to include the plugins with the rest of the shared libs in the Android APK.
+
 ###Building
 Create a build directory alongside the OpenSceneGraph source directory and run CMake from within the build dir with the following command:
 
@@ -150,7 +189,13 @@ Create a build directory alongside the OpenSceneGraph source directory and run C
       -DOPENGL_INCLUDE_DIR=/home/user/Dev/env/sys/android-toolchain-arm/sysroot/usr/include/GLES2 \
       -DOPENGL_gl_LIBRARY=/home/user/Dev/env/sys/android-toolchain-arm/sysroot/usr/lib/libGLESv2.so \
       -DOSG_WINDOWING_SYSTEM=None \
+      -DOSG_USE_QT=OFF \
       -DANDROID_STL=gnustl_shared \
       ../openscenegraph-git
 
 All paths should be corrected for your environment. Note that the path to the standalone NDK toolchain and the CMake toolchain are specified.
+
+CMake will write the appropriate config files in the build directory. Build OpenSceneGraph with
+
+    make && make install
+    
