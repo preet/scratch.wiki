@@ -61,7 +61,7 @@ after the block of code that sets up output directories (line 1546):
       #### move the (# case of shared STL linkage) code block here ####
 
 ***
-###Changes to CMakeLists
+###Changes to OpenSceneGraph
 The CMake Toolchain file we use will define ANDROID_SHARED, so we use that variable in the CMakeLists files to control CMake. The already existing ANDROID define is for a separate config to build OpenSceneGraph as a static library. Download the OpenSceneGraph source and edit the CMakeLists files as follows:
 
 */CMakeLists.txt*
@@ -123,11 +123,19 @@ Android's libc has librt built in, so it shouldn't be linked against (line 401):
          )
       ENDIF()
 
-*/src/osg/osgPlugins/CMakeLists.txt*
+####OpenSceneGraph Plugins
+OpenSceneGraph has a lot of plugins, most of which won't build with the minimal amount of libs included in the Android NDK. The osgPlugins CMakeLists file (*/src/osg/osgPlugins/CMakeLists.txt*) should be edited to slim down the plugins to specifically what you need and can satisfy the dependencies for.
 
-OpenSceneGraph has a lot of plugins, most of which won't build with the minimal amount of libs included in the Android NDK. The osgPlugins CMakeLists file should be edited to slim down the plugins to specifically what you need and can satisfy the dependencies for.
+**Building Plugins**
 
-Additional libraries can be added to the Android NDK toolchain's SYSROOT to build specific plugins as required.
+Additional libraries can be added to the Android NDK toolchain's SYSROOT to build specific plugins as required. So to be able to build the osgdb_png plugin, libpng must be available in the NDK toolchain that was exported with the make-standalone-toolchain script earlier so that CMake can find it. 
+
+To do this, libpng must be built for Android and then the corresponding files placed in:
+
+    pathto/ndk-toolchain/sysroot/usr/include
+    pathto/ndk-toolchain/sysroot/usr/lib
+
+**Deploying Plugins**
 
 There are a couple of ways you can choose to deploy plugins for an Android application:
 
