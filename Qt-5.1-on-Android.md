@@ -2,7 +2,7 @@
 
 get the android sdk tools
 
-make sure that API levels 10 and 11 are explicitly selected and installed
+make sure that API levels 10, 11 and 16 are explicitly selected and installed
 
 get the android ndk
 
