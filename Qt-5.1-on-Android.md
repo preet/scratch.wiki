@@ -53,6 +53,7 @@ qtdeclarative (this is QtQuick 2)
 qtsensors
 qtmultimedia
 qttools (androiddeployqt)
+qtandroidextras (jni helpers)
 
 then start up qtcreator
 
