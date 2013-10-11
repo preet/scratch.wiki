@@ -52,7 +52,7 @@ qtjsbackend
 qtdeclarative (this is QtQuick 2)
 qtsensors
 qtmultimedia
-
+qttools (androiddeployqt)
 
 then start up qtcreator
 
@@ -61,3 +61,16 @@ tools > options
 android, specify NDK, SDK, Ant and OpenJDK paths -- you get a little warning that Qt versions for architectures are missing
 
 now go to Build & Run and add the qt version we just built by finding the corresponding qmake in the Qt Versions tab. note that you shouldn't have to specify a compiler because the previous step with the Android sdk/ndk paths should have created kits with all the right paths already
+
+
+**make install issues**
+some modules build and installs tools that shouldn't be built for android and cause install errors because of incorrect paths (ie could not mkdir /libs)
+
+to figure out what targets are causing this, you can run something llike
+    grep -rn "(INSTALL_ROOT)/libs/armeabi-v7a/" .
+
+after running
+    qmake -r in the module directory
+
+then modify the pro files to disable building those components:
+    !android|android_app:SUBDIRS += etc
