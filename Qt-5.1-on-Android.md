@@ -30,6 +30,21 @@ get the android ndk
          -android-toolchain-version <e.g. 4.7>
 
 
+Once qtbase is built, add its bin directory to your path:
+
+    export PATH=/path/to/qt-for-android/bin:$PATH
+
+Make sure the environment sees the right qmake:
+
+    which qmake // should show you the path to qmake from the above build
+
+You can do a sanity check with:
+
+    qmake -query
+
+To make sure everything is in order (see QMAKE_SPEC, QMAKE_XSPEC, QT_VERSION, etc)
+
+
 i built the following modules (export path to newly built qt ^, then qmake && make && install individual modules)
 
 qtimageformats
