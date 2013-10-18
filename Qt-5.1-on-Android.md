@@ -104,5 +104,6 @@ my /etc/udev/rules.d/51-android.rules looks like this:
       SUBSYSTEM=="usb", ATTR{idVendor}=="054c", MODE="0666"
 
 more info can be found at
-https://wiki.archlinux.org/index.php/android    and
+https://wiki.archlinux.org/index.php/android
+
 http://source.android.com/source/initializing.html#configuring-usb-access
