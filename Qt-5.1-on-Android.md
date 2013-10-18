@@ -75,3 +75,34 @@ after running
 
 then modify the pro files to disable building those components:
     !android|android_app:SUBDIRS += etc
+
+
+**device setup**
+to deploy to a device you need to add the device vendors to udev rules
+
+my /etc/udev/rules.d/51-android.rules looks like this:
+
+      #asus
+      SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", MODE="0666"
+
+      #google
+      SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", MODE="0666"
+
+      #htc
+      SUBSYSTEM=="usb", ATTR{idVendor}=="0bb4", MODE="0666"
+
+      #lg
+      SUBSYSTEM=="usb", ATTR{idVendor}=="1004", MODE="0666"
+
+      #motorola
+      SUBSYSTEM=="usb", ATTR{idVendor}=="22b8", MODE="0666"
+
+      #samsung
+      SUBSYSTEM=="usb", ATTR{idVendor}=="04e8", MODE="0666"
+
+      #sony
+      SUBSYSTEM=="usb", ATTR{idVendor}=="054c", MODE="0666"
+
+more info can be found at
+https://wiki.archlinux.org/index.php/android    and
+http://source.android.com/source/initializing.html#configuring-usb-access
