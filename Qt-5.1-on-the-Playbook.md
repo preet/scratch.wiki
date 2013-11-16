@@ -52,12 +52,19 @@ More generic instructions are available on the Qt website:
     * Locate the qmake you just built
     * Version name: something like "Qt 5.1 Alpha - Playbook Device"
     * BlackBerry Native SDK: "/where/you/installed/BBNDK"
+    * If you get a warning/error similar to 'no suitable compiler found':
+    * -> Go to the Compilers Tab
+    * -> Add a Compiler
+    * -> Path: <path_to_ndk>/host<version>/<platform>/<version>/usr/bin/qcc.<extension>
+    * -> ABI: custom-arm-generic-elf-32bit
+    * -> Name it something like Playbook GCC
+    * -> In Kits (described next), you will have to specify this compiler
 * Kits Tab
 * Click Add... 
     * Name: something like "Playbook Device (Qt 5.1 Alpha)"
     * Device type: BlackBerry Device
     * Device: BlackBerry Device
-    * Compiler: GCC
+    * Compiler: Playbook GCC (if you need to specify it)
     * Debugger: "/where/you/installed/BBNDK/host/linux/x86/usr/bin/ntoarm-gdb"
     * Qt version: What you created earlier in Qt Versions (Qt 5.1 Alpha - Playbook Device)
     * Qt mkspec: (empty)
@@ -186,3 +193,9 @@ More generic instructions are available on the Qt website:
 
 **Notes**
 * If anything goes really slow on the device, its likely that the application and/or its libs have been built in debug mode; ensure everything is in release when testing performance.
+
+
+***
+
+**Links**
+* https://developer.blackberry.com/native/documentation/core/qt_porting_tools.html
