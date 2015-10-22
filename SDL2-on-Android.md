@@ -1,5 +1,3 @@
-This page describes one possible OpenSceneGraph (version 3.1.8 as of this writing) build config for Linux that builds OSG only against OpenGL 3 (no deprecated functionality).
-
 This page describes how to build SDL2 as a standalone shared library for Android. These instructions work for SDL 2.0.4.x (unstable)
 
 ***
