@@ -10,6 +10,7 @@ This page describes how to build SDL2 as a standalone shared library for Android
 >     $ cd SDL
 >     $ cp -r android-project ../SDLAndroidBuild
 
+* Remove the 'src' directory in /jni -- we're building a standalone version of SDL2
 * Copy the SDL directory within the jni folder in this new directory (its a bit weird)
 
 >     $ cd ..
@@ -23,3 +24,15 @@ This page describes how to build SDL2 as a standalone shared library for Android
 >     $ mkdir -p build_env/sdl2/include/SDL2
 >     $ cp -r SDLAndroidBuild/libs build_env/sdl2
 >     $ cp -r SDL/include build_env/sdl2/include/SDL2
+
+***
+
+In the application that links to SDL2, you'll need to include SDL_android_main.c in your project:
+
+    SDL/src/main/android/SDL_android_main.c
+
+You may need to modify the include paths based on how your project file includes header paths
+
+    #include "SDL_main.h" might become #include <SDL2/SDL_main.h> etc
+
+If the file is compiled as C++ (or you copy the contents into a c++ file) remember to use extern "C" {} to have C linkage.
