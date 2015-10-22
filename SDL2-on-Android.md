@@ -31,8 +31,15 @@ In the application that links to SDL2 (ie. whichever lib has the 'main' function
 
     SDL/src/main/android/SDL_android_main.c
 
-You may need to modify the include paths based on how your project file includes header paths
+You need to modify the include paths based on how your project file includes header paths
 
     #include "SDL_main.h" might become #include <SDL2/SDL_main.h> etc
+
+SDL_android_main.c has the following include which refers back to the SDL source tree:
+
+    #include "../../SDL_internal.h"
+
+Its not clear what this is for but things seem to work if you just remove this. Here's another example of it being removed for a similar purpose:
+https://forums.libsdl.org/viewtopic.php?t=10264&highlight=SDL_internal
 
 If the file is compiled as C++ (or you copy the contents into a c++ file) remember to use extern "C" {} to have C linkage.
