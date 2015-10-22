@@ -27,7 +27,7 @@ This page describes how to build SDL2 as a standalone shared library for Android
 
 ***
 
-In the application that links to SDL2, you'll need to include SDL_android_main.c in your project:
+In the application that links to SDL2 (ie. whichever lib has the 'main' function), you'll need to include SDL_android_main.c in your project:
 
     SDL/src/main/android/SDL_android_main.c
 
